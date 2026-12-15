@@ -110,7 +110,7 @@ const YouTubeLatest = () => {
         </div>
         
         {/* Previous Videos Loading State */}
-        <div className="grid grid-cols-4 gap-3">
+        <div className="hidden sm:grid grid-cols-4 gap-3">
           {Array.from({ length: 4 }).map((_, index) => (
             <div 
               key={index}
@@ -149,7 +149,7 @@ const YouTubeLatest = () => {
           </div>
 
           {/* Mobile Header */}
-          <div className="sm:hidden">
+          <div className="sm:hidden mb-2">
             <h2 className="text-lg font-semibold">Latest Video</h2>
           </div>
 
@@ -184,10 +184,12 @@ const YouTubeLatest = () => {
             </div>
           )}
         </div>
-        <FadeIn>
-        {/* Previous Videos Carousel */}
-        <VideoCarousel videos={previousVideos} visibleCount={4} />
-        </FadeIn>
+        {/* Previous Videos Carousel (desktop only; wrapper hidden on mobile so it adds no spacing) */}
+        <div className="hidden sm:block">
+          <FadeIn>
+            <VideoCarousel videos={previousVideos} visibleCount={4} />
+          </FadeIn>
+        </div>
       </div>
     
   );

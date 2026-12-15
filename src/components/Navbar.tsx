@@ -27,22 +27,22 @@ const Navbar = () => {
       className="w-full backdrop-blur-sm"
     >
       <nav className="container-width py-4">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           {/* Added Logo/Icon */}
-          <Link to="/" className="flex items-center space-x-2">
-            <img 
-              src="https://raw.githubusercontent.com/phillip-che/phillipche-site/refs/heads/main/src/assets/icon/transparent.png" 
-              alt="Phillip Che" 
-              className="w-8 h-8"
+          <Link to="/" className="flex shrink-0 items-center space-x-2">
+            <img
+              src="https://raw.githubusercontent.com/phillip-che/phillipche-site/refs/heads/main/src/assets/icon/transparent.png"
+              alt="Phillip Che"
+              className="w-8 h-8 shrink-0"
             />
           </Link>
 
-          <div className="flex items-center space-x-1">
+          <div className="flex min-w-0 items-center gap-0.5 sm:gap-1">
             {navItems.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
-                className={`px-3 py-2 text-sm rounded-lg transition-colors relative ${
+                className={`px-1.5 min-[375px]:px-2 sm:px-3 py-2 text-[13px] min-[390px]:text-sm whitespace-nowrap rounded-lg transition-colors relative ${
                   activeTab === item.path
                     ? 'text-gray-900 dark:text-white'
                     : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
