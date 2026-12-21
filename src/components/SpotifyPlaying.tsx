@@ -65,13 +65,13 @@ const SpotifyPlaying = () => {
     <div className="w-full">
       {/* Header with title and buttons */}
       <div className={`mb-4 ${displayTrack ? 'hidden sm:block' : 'block'}`}>
-        <div className="flex justify-between items-center">
+        <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:items-center">
           <h2 className="text-lg font-semibold">
-            {currentTrack 
+            {currentTrack
               ? 'Now Playing'
               : (activeList === 'top' ? '#1 Track This Month' : 'Recently Played')}
           </h2>
-          <div className="flex space-x-2">
+          <div className="flex shrink-0 space-x-2 whitespace-nowrap">
             <button
               onClick={() => handleTabClick('recent')}
               className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
@@ -107,12 +107,14 @@ const SpotifyPlaying = () => {
       <div className="flex flex-col md:flex-row md:gap-4">
         {/* Main Track Display */}
         <div className="w-full md:w-1/2 mb-4 md:mb-0">
-          {/* Mobile Title */}
-          <div className="mb-4 sm:hidden">
-            <h2 className="text-lg font-semibold">
-              {currentTrack ? 'Now Playing' : (activeList === 'top' ? '#1 Track This Month' : 'Recently Played')}
-            </h2>
-          </div>
+          {/* Mobile Title - only when the header above is hidden (i.e. a track is shown) */}
+          {displayTrack && (
+            <div className="mb-4 sm:hidden">
+              <h2 className="text-lg font-semibold">
+                {currentTrack ? 'Now Playing' : (activeList === 'top' ? '#1 Track This Month' : 'Recently Played')}
+              </h2>
+            </div>
+          )}
           <AnimatePresence mode="sync">
             <motion.div
               key={displayTrack?.spotifyUrl}
